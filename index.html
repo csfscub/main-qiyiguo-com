@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>奇异果体育 · 产品说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f5f4f0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      line-height: 1.7;
+      color: #2b2b2b;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 深色头图 */
+    .hero {
+      background: linear-gradient(145deg, #141619 0%, #1f2126 100%);
+      border-radius: 0 0 48px 48px;
+      padding: 80px 28px 64px;
+      margin: 0 -24px 0 -24px;
+      color: #eaeaea;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255, 200, 80, 0.04), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 2.4rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      color: #f0ede6;
+    }
+
+    .hero .sub {
+      font-size: 1.05rem;
+      color: #b3afa8;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .hero .sub strong {
+      color: #f5d98b;
+      font-weight: 400;
+    }
+
+    /* 正文浅色区域 */
+    .content {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 56px 40px;
+      margin: 40px 0 48px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 470;
+      margin-bottom: 24px;
+      margin-top: 44px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ece8e0;
+      color: #1f1f1f;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 20px;
+      color: #3a3a3a;
+    }
+
+    .highlight {
+      background: #fbf7ed;
+      padding: 28px 28px 24px;
+      border-radius: 24px;
+      margin: 32px 0 28px;
+      border-left: 4px solid #d9b65c;
+    }
+
+    .highlight p:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 24px 0 20px;
+    }
+
+    .feature-item {
+      flex: 1 1 200px;
+      background: #faf9f6;
+      padding: 24px 18px;
+      border-radius: 20px;
+      transition: background 0.25s;
+    }
+
+    .feature-item:hover {
+      background: #f3efe7;
+    }
+
+    .feature-item .emoji {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .feature-item h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #1f1f1f;
+    }
+
+    .feature-item p {
+      font-size: 0.95rem;
+      margin-bottom: 0;
+      color: #4b4b4b;
+    }
+
+    /* 强调链接颜色 */
+    a {
+      color: #b8872a;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border 0.2s, color 0.2s;
+    }
+
+    a:hover {
+      color: #8f6d1e;
+      border-bottom: 1px solid #b8872a;
+    }
+
+    .link-card {
+      display: inline-block;
+      background: #f5f0e6;
+      padding: 16px 28px;
+      border-radius: 60px;
+      margin: 12px 0 8px;
+      font-weight: 450;
+      border: 1px solid #e3dccc;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .link-card:hover {
+      background: #eee8db;
+      border-color: #cbb282;
+    }
+
+    .faq-item {
+      margin: 18px 0;
+    }
+
+    .faq-item strong {
+      display: block;
+      font-weight: 500;
+      color: #2c2c2c;
+      margin-bottom: 4px;
+    }
+
+    .faq-item p {
+      margin-left: 12px;
+      margin-bottom: 8px;
+      color: #4f4f4f;
+    }
+
+    .footnote {
+      font-size: 0.9rem;
+      color: #6c6c6c;
+      border-top: 1px solid #e3ded6;
+      padding-top: 28px;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    /* 响应式 */
+    @media (max-width: 700px) {
+      .hero {
+        padding: 52px 20px 48px;
+        border-radius: 0 0 32px 32px;
+      }
+
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .content {
+        padding: 32px 20px;
+        border-radius: 24px;
+        margin: 28px 0 32px;
+      }
+
+      .feature-grid {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .feature-item {
+        flex: 1 1 auto;
+      }
+
+      .highlight {
+        padding: 20px 18px;
+      }
+
+      .link-card {
+        padding: 14px 20px;
+        font-size: 0.95rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.6rem;
+      }
+
+      .hero .sub {
+        font-size: 0.95rem;
+      }
+
+      .section-title {
+        font-size: 1.25rem;
+      }
+
+      .content {
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>奇异果体育</h1>
+      <div class="sub">
+        一款围绕运动数据与赛事体验而构建的产品。<br>
+        它的核心是 <strong>简洁、可靠、贴近真实场景</strong>。
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- 摘要式介绍 -->
+      <section>
+        <div class="section-title">产品摘要</div>
+        <p>
+          从运动赛事的信息整合到个人参与记录的管理，<a href="https://main-qiyiguo.com">奇异果体育</a> 所呈现的并非一个庞杂的平台，而是一个经过收敛、专注于核心功能的工具型产品。它不堆砌概念，也不试图覆盖所有边界；相反，它把精力放在赛事浏览、数据同步以及一些基础但实用的互动场景上。对于希望快速获取赛事动向、或者只是轻量记录运动参与的用户来说，这种克制的设计反而减少了认知负担。
+        </p>
+        <p>
+          产品的整体逻辑更接近“信息节点+轻交互”的形态。你可以在其中查看赛程、关注特定项目，以及通过简单的操作留下自己的参与标记。没有社交广场，没有实时推送轰炸——这种安静的氛围，在如今的产品环境中并不多见。
+        </p>
+      </section>
+
+      <!-- 亮点 / 特点 卡片 -->
+      <section>
+        <div class="section-title">几个值得注意的特点</div>
+        <div class="feature-grid">
+          <div class="feature-item">
+            <span class="emoji">📋</span>
+            <h3>聚焦赛程结构</h3>
+            <p>赛事列表以清晰的时间轴展开，关键信息（时间、地点、项目）一目了然，不掺杂无关内容。</p>
+          </div>
+          <div class="feature-item">
+            <span class="emoji">🔗</span>
+            <h3>轻量数据同步</h3>
+            <p>支持通过简单方式同步参与记录，数据字段克制，适合日常记录而非专业统计。</p>
+          </div>
+          <div class="feature-item">
+            <span class="emoji">🧩</span>
+            <h3>低干扰界面</h3>
+            <p>没有开屏广告、没有横幅推荐，核心操作路径控制在两三次点击以内。</p>
+          </div>
+          <div class="feature-item">
+            <span class="emoji">📱</span>
+            <h3>响应适配</h3>
+            <p>页面布局对移动端做了基础适配，在手机浏览器上阅读赛程或进行操作不会感到局促。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 使用建议 + 场景 -->
+      <section>
+        <div class="section-title">使用建议与场景</div>
+        <div class="highlight">
+          <p>
+            如果你只是偶尔关注体育赛事，或者希望有一个干净的地方记录自己参与过的运动项目，那么 <a href="https://main-qiyiguo.com">奇异果体育</a> 可能会符合你的预期。它更适合以下场景：
+          </p>
+          <ul style="margin: 12px 0 4px 24px; color: #3a3a3a; list-style: disc;">
+            <li>快速浏览一周内的赛事安排，而不被社区信息流干扰；</li>
+            <li>在运动后随手标记参与情况，积累一份简单的个人时间线；</li>
+            <li>作为赛事信息的参考来源之一，配合其他工具使用。</li>
+          </ul>
+          <p style="margin-top: 14px;">
+            需要说明的是，这款产品并不试图取代专业的数据平台或社交运动社区。它的定位更偏向于“轻量信息助手”——这也是它最值得尝试的地方。
+          </p>
+        </div>
+      </section>
+
+      <!-- 可信但克制的说明 + FAQ 摘要 -->
+      <section>
+        <div class="section-title">一些常见疑问</div>
+        <div class="faq-item">
+          <strong>▎ 数据来源是否可靠？</strong>
+          <p>产品内展示的赛事信息均来自公开的赛事组织方数据接口，并经过基础校验。但建议在重要决策前交叉核对官方渠道。</p>
+        </div>
+        <div class="faq-item">
+          <strong>▎ 是否需要注册？</strong>
+          <p>浏览赛程无需注册。如果需要使用记录同步功能，则需创建一个基础账户，仅收集必要的运动参与信息，不涉及敏感权限。</p>
+        </div>
+        <div class="faq-item">
+          <strong>▎ 会不会有频繁更新或推送？</strong>
+          <p>目前产品没有推送机制，更新节奏也以周为单位，不会打搅用户。你可以随时回来查看，不会有消息积压感。</p>
+        </div>
+        <div style="margin-top: 28px; text-align: center;">
+          <span class="link-card">
+            <a href="https://main-qiyiguo.com" style="border-bottom: none;">奇异果体育</a> 
+            <span style="color: #6f6f6f; margin-left: 8px;">· 产品说明页</span>
+          </span>
+        </div>
+      </section>
+
+      <div class="footnote">
+        本页仅为产品介绍，内容基于公开信息整理。所有赛事数据请以官方发布为准。
+      </div>
+    </main>
+  </div>
+</body>
+</html>

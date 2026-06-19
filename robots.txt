@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://csfscub.github.io/main-qiyiguo-com/sitemap.xml
